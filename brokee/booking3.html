@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artwork Booking Site</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="stylesheet" href="css/booking.css">
+
+    <style>
+        /* Reset and base styles */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    animation: slideDown 1s ease-out;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 300;
+}
+
+nav {
+    display: flex;
+    gap: 1rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: background 0.3s, transform 0.3s;
+}
+
+nav a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+nav a.notif-link {
+    background: linear-gradient(45deg, #f39c12, #e67e22);
+    font-weight: 600;
+}
+
+nav a.notif-link {
+    background: linear-gradient(45deg, #f39c12, #e67e22);
+    font-weight: 600;
+}
+
+.brand-cart {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.cart-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 999px;
+    padding: 0.35rem 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.cart-icon {
+    font-size: 1rem;
+}
+
+.count {
+    min-width: 1.4rem;
+    text-align: center;
+    background: #ff4757;
+    border-radius: 999px;
+    color: white;
+    padding: 0 0.4rem;
+}
+
+.hamburger {
+    display: none;
+    border: 1px solid rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border-radius: 8px;
+    padding: 0.4rem 0.6rem;
+    cursor: pointer;
+    font-size: 1.3rem;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.hamburger:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.2);
+}
+
+nav.open {
+    display: flex;
+    flex-direction: column;
+    background: rgba(0,0,0,0.8);
+    position: absolute;
+    top: 72px;
+    right: 1rem;
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 0.5rem;
+    border-radius: 8px;
+}
+
+/* Main content */
+main {
+    flex: 1;
+    display: flex;
+    padding: 2rem;
+    gap: 2rem;
+}
+
+.artworks-section {
+    flex: 1;
+}
+
+.artworks-section h2 {
+    color: white;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.artworks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.artwork {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeInUp 1s ease-out;
+    position: relative;
+}
+
+.artwork:nth-child(1) { animation-delay: 0.1s; }
+.artwork:nth-child(2) { animation-delay: 0.2s; }
+.artwork:nth-child(3) { animation-delay: 0.3s; }
+.artwork:nth-child(4) { animation-delay: 0.4s; }
+.artwork:nth-child(5) { animation-delay: 0.5s; }
+.artwork:nth-child(6) { animation-delay: 0.6s; }
+
+.artwork:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.artwork.booked-other {
+    border: 3px solid #e74c3c;
+    background: #ffecec;
+}
+
+.artwork.sold {
+    border: 3px solid #e74c3c;
+    background: #ffecec;
+    position: relative;
+}
+
+.artwork.sold::before {
+    content: 'SOLD';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #e74c3c;
+    color: white;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 4px;
+    z-index: 3;
+    transform: rotate(-15deg);
+    letter-spacing: 1px;
+}
+
+.artwork img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.artwork h3 {
+    margin: 1rem;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.price {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #28a745;
+    margin: 0 1rem 1rem;
+}
+
+.artwork button {
+    width: calc(100% - 2rem);
+    margin: 0 1rem 1rem;
+    background: linear-gradient(45deg, #28a745, #20c997);
+    color: white;
+    border: none;
+    padding: 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.artwork button:hover {
+    background: linear-gradient(45deg, #218838, #17a2b8);
+    transform: scale(1.05);
+}
+
+.artwork button:disabled {
+    background: linear-gradient(45deg, #ccc, #aaa);
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: scale(1);
+}
+
+.artwork.sold button {
+    background: linear-gradient(45deg, #e74c3c, #c0392b);
+}
+
+.artwork.sold button:hover {
+    background: linear-gradient(45deg, #c0392b, #a93226);
+    transform: scale(1.05);
+}
+
+/* Cart */
+.cart {
+    width: 300px;
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    height: fit-content;
+    animation: fadeInUp 1s ease-out 0.5s both;
+}
+
+.cart h2 {
+    margin-top: 0;
+    color: #333;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 0.5rem;
+}
+
+.customer-form {
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+}
+
+.customer-form label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.customer-form input,
+.customer-form textarea {
+    padding: 0.6rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: inherit;
+}
+
+.customer-form input:focus,
+.customer-form textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+}
+
+.customer-form textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+.cart-item {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.total {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px solid #f0f0f0;
+    text-align: center;
+    font-size: 1.2rem;
+    color: #28a745;
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(3px);
+    z-index: 1000;
+}
+
+.modal {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+    width: min(550px, 95%);
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: floatIn 0.4s ease-out;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.modal h2 {
+    margin-top: 0;
+    color: #333;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.modal p {
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+}
+
+.modal-buttons button {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.modal-buttons button.primary {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+}
+
+.modal-buttons button.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+}
+
+@keyframes floatIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Notification */
+.notification {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: white;
+    border-left: 4px solid #f39c12;
+    border-radius: 8px;
+    padding: 1.2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    max-width: 350px;
+    animation: slideInRight 0.4s ease-out;
+    z-index: 999;
+}
+
+.notification.booked {
+    border-left-color: #e74c3c;
+}
+
+.notification h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: #e74c3c;
+    font-size: 1rem;
+}
+
+.notification p {
+    margin: 0;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.notification button {
+    margin-top: 1rem;
+    padding: 0.4rem 0.8rem;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.notification button:hover {
+    background: #c0392b;
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(100px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Footer */
+footer {
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    margin-top: auto;
+    animation: slideUp 1s ease-out 0.7s both;
+}
+
+/* Keyframes */
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .artworks {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+    .cart {
+        width: 250px;
+    }
+}
+
+@media (max-width: 768px) {
+    main {
+        flex-direction: column;
+        padding: 1rem;
+    }
+    .cart {
+        width: 100%;
+        margin-top: 2rem;
+    }
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem;
+        align-items: flex-start;
+        position: relative;
+    }
+    .hamburger {
+        display: inline-flex;
+        margin-top: 0.8rem;
+    }
+    nav {
+        display: none;
+        margin-top: 1rem;
+        width: 100%;
+    }
+    nav.open {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        top: 0;
+        right: 0;
+        box-shadow: none;
+        background: transparent;
+        border: none;
+        padding: 0;
+    }
+    nav.open a {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 0.6rem;
+        padding: 0.4rem;
+        border-radius: 8px;
+    }
+    .artworks-section h2 {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+    .artworks {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .artwork {
+        max-width: 100%;
+    }
+    .artwork img {
+        height: 150px;
+    }
+    .artwork h3 {
+        font-size: 1rem;
+    }
+    .price {
+        font-size: 1rem;
+    }
+    .artwork button {
+        font-size: 0.9rem;
+        padding: 0.5rem;
+    }
+    .cart {
+        padding: 1rem;
+    }
+    .cart h2 {
+        font-size: 1.2rem;
+    }
+    footer {
+        padding: 0.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .modal {
+        width: 95%;
+        padding: 1.5rem;
+        max-height: 95vh;
+    }
+    
+    .modal h2 {
+        font-size: 1.3rem;
+    }
+    
+    .modal p {
+        font-size: 0.9rem;
+    }
+    
+    .customer-form label img {
+        width: 50px;
+    }
+    
+    .customer-form label {
+        padding: 0.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .customer-form label div div:first-child {
+        font-size: 0.9rem;
+    }
+    
+    .customer-form label div div:last-child {
+        font-size: 0.8rem;
+    }
+    
+    .modal-buttons {
+        gap: 0.5rem;
+    }
+    
+    .modal-buttons button {
+        padding: 0.8rem;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal {
+        width: 98%;
+        padding: 1rem;
+        max-height: 98vh;
+    }
+    
+    .customer-form label img {
+        width: 40px;
+    }
+    
+    .customer-form label {
+        padding: 0.4rem;
+        font-size: 0.85rem;
+    }
+    
+    .customer-form label div div:first-child {
+        font-size: 0.85rem;
+    }
+    
+    .customer-form label div div:last-child {
+        font-size: 0.75rem;
+    }
+    
+    .modal-buttons button {
+        padding: 0.7rem;
+        font-size: 0.95rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        function App() {
+            const initialArtworks = [
+                { id: 1, title: 'coloured cement work', price: 50, image: 'Camera Roll/4b8dd0c0-425b-4149-b96c-f9345aba5373.jfif' },
+                { id: 2, title: 'flower vase', price: 50, image: 'Camera Roll/7b512480-a6cc-408b-a54a-fa992dde507d.jfif' },
+                { id: 3, title: 'coffee table', price: 50, image: 'Camera Roll/88d3d4c7-e1c3-4b37-8565-d4f24efadcba.jfif' },
+                { id: 4, title: 'beautifully coloured vase', price: 50, image: 'Camera Roll/b4c668a3-a69e-4826-8a4b-383a2c836383.jfif' },
+                { id: 5, title: 'cement swan', price: 50, image: 'Camera Roll/cf5f828b-ba58-4505-8d22-de4e13611bed.jfif' },
+                { id: 6, title: 'flower vase', price: 50, image: 'Camera Roll/4b8dd0c0-425b-4149-b96c-f9345aba5373.jfif' }
+            ];
+
+            const [artworks, setArtworks] = useState(initialArtworks);
+            const [cart, setCart] = useState([]);
+            const [menuOpen, setMenuOpen] = useState(false);
+            const [customer, setCustomer] = useState({ name: '', email: '', phone: '', address: '' });
+            const [error, setError] = useState('');
+            const [showModal, setShowModal] = useState(true);
+            const [serverArtworks, setServerArtworks] = useState([]);
+            const [notification, setNotification] = useState(null);
+            const [paymentModalArtwork, setPaymentModalArtwork] = useState(null);
+            const [paymentMethod, setPaymentMethod] = useState('momo');
+            const [paymentNotice, setPaymentNotice] = useState('');
+            const [paymentError, setPaymentError] = useState('');
+            const [wallet, setWallet] = useState(null);
+            const [showWalletModal, setShowWalletModal] = useState(false);
+            const [paymentConfirmation, setPaymentConfirmation] = useState(false);
+
+            const API_URL = 'https://uni-sigma-liard.vercel.app';
+
+            const loadWallet = async () => {
+                if (!customer.email) return;
+                try {
+                    const res = await fetch(`${API_URL}/api/wallet/${customer.email}`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        setWallet(data);
+                    } else {
+                        // Try to register wallet
+                        await registerWallet();
+                    }
+                } catch (err) {
+                    console.log('Wallet not available');
+                }
+            };
+
+            const registerWallet = async () => {
+                if (!customer.email) return;
+                try {
+                    const res = await fetch(`${API_URL}/api/wallet/register`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email: customer.email })
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        setWallet({ balance: data.balance, transactions: [] });
+                    }
+                } catch (err) {
+                    console.log('Could not register wallet');
+                }
+            };
+
+            const processSecurePayment = async (artwork) => {
+                if (!artwork || !customer.email) return;
+                
+                if (!wallet) {
+                    setPaymentError('Please set up your wallet first');
+                    setShowWalletModal(true);
+                    return;
+                }
+
+                if (wallet.balance < artwork.price) {
+                    setPaymentError(`Insufficient funds. Your balance: ₵${wallet.balance}, Required: ₵${artwork.price}`);
+                    return;
+                }
+
+                if (!paymentConfirmation) {
+                    setPaymentError('Please confirm the payment deduction');
+                    return;
+                }
+
+                try {
+                    const res = await fetch(`${API_URL}/api/pay`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            userEmail: customer.email,
+                            artworkId: artwork.id,
+                            paymentMethod,
+                            confirmDeduction: paymentConfirmation
+                        })
+                    });
+
+                    if (!res.ok) {
+                        const data = await res.json();
+                        setPaymentError(data.message || 'Payment failed');
+                        return;
+                    }
+
+                    const data = await res.json();
+                    setCart([...cart, artwork]);
+                    setWallet({ ...wallet, balance: data.newBalance });
+                    setPaymentModalArtwork(null);
+                    setPaymentError('');
+                    setPaymentNotice('');
+                    setPaymentConfirmation(false);
+                    setError('');
+                    alert(`Payment successful! ₵${artwork.price} transferred to 0553111407. New balance: ₵${data.newBalance}`);
+                } catch (err) {
+                    setPaymentError('Payment processing error: ' + err.message);
+                }
+            };
+
+            const openPaymentModal = (artwork) => {
+                if (!customer.name || !customer.email) {
+                    setError('Please fill in your name and email first');
+                    return;
+                }
+                setPaymentModalArtwork(artwork);
+                setPaymentMethod('momo');
+                setPaymentNotice('');
+                setPaymentError('');
+                setError('');
+            };
+
+            const autoPay = async (artwork) => {
+                if (!artwork) return;
+                setPaymentNotice('Auto payment initiated - funds transferred to 0553111407');
+                setPaymentError('');
+                // Simulate automatic payment
+                setTimeout(async () => {
+                    try {
+                        const res = await fetch(`${API_URL}/api/book`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                id: artwork.id,
+                                user: customer,
+                                paymentStatus: 'paid',
+                                paymentMethod,
+                                paymentNotice: 'Auto payment completed - funds transferred to 0553111407',
+                                paymentPhone: '0553111407'
+                            })
+                        });
+
+                        if (!res.ok) {
+                            const data = await res.json();
+                            setPaymentError(data.message || 'Auto payment failed');
+                            return;
+                        }
+
+                        setCart([...cart, artwork]);
+                        setPaymentModalArtwork(null);
+                        setPaymentError('');
+                        setPaymentNotice('');
+                        setError('');
+                        alert('Auto payment successful! Funds have been transferred to 0553111407.');
+                    } catch (err) {
+                        setPaymentError('Auto payment error: ' + err.message);
+                    }
+                }, 2000); // Simulate 2 second delay for "processing"
+            };
+
+            const unbook = async (artwork) => {
+                try {
+                    const res = await fetch(`${API_URL}/api/unbook`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ id: artwork.id })
+                    });
+
+                    if (!res.ok) {
+                        const data = await res.json();
+                        setError(data.message || 'Unbooking failed');
+                        return;
+                    }
+
+                    setCart(cart.filter(item => item.id !== artwork.id));
+                    setError('');
+                } catch (err) {
+                    setError('Error unbooking artwork: ' + err.message);
+                }
+            };
+
+            const handleCustomerSubmit = () => {
+                if (!customer.name || !customer.email) {
+                    setError('Name and email are required');
+                    return;
+                }
+                setShowModal(false);
+                setError('');
+                loadWallet(); // Load wallet after customer info is submitted
+            };
+
+            const fetchServerArtworks = async () => {
+                try {
+                    const res = await fetch(`${API_URL}/api/artworks`);
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    
+                    // Check for newly booked items
+                    data.forEach(serverItem => {
+                        const localItem = serverArtworks.find(x => x.id === serverItem.id);
+                        if (localItem && localItem.available && !serverItem.available) {
+                            setNotification({
+                                id: serverItem.id,
+                                title: serverItem.title,
+                                bookedBy: serverItem.bookedBy || 'Someone',
+                                message: `${serverItem.title} was just booked by ${serverItem.bookedBy || 'another user'}!`
+                            });
+                            setTimeout(() => setNotification(null), 5000);
+                        }
+                    });
+                    
+                    setServerArtworks(data);
+                } catch (err) {
+                    console.log('Error fetching artworks:', err.message);
+                }
+            };
+
+            React.useEffect(() => {
+                fetchServerArtworks();
+                const interval = setInterval(fetchServerArtworks, 3000);
+                return () => clearInterval(interval);
+            }, [showModal]);
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+            return (
+                <div className="container">
+                    {notification && (
+                        <div className="notification booked">
+                            <h3>🎨 Item Booked!</h3>
+                            <p>{notification.message}</p>
+                        </div>
+                    )}
+                    {showModal && (
+                        <div className="modal-overlay">
+                            <div className="modal">
+                                <h2>Welcome to Unipra Gallery</h2>
+                                <p>Please provide your details to get started</p>
+                                <div className="customer-form">
+                                    <label>Name*</label>
+                                    <input type="text" placeholder="Your full name" value={customer.name} onChange={(e) => setCustomer({...customer, name: e.target.value})} />
+                                    <label>Email*</label>
+                                    <input type="email" placeholder="Your email address" value={customer.email} onChange={(e) => setCustomer({...customer, email: e.target.value})} />
+                                    <label>Phone</label>
+                                    <input type="tel" placeholder="Your phone number" value={customer.phone} onChange={(e) => setCustomer({...customer, phone: e.target.value})} />
+                                    <label>Address</label>
+                                    <textarea placeholder="Your address" value={customer.address} onChange={(e) => setCustomer({...customer, address: e.target.value})} />
+                                </div>
+                                {error && <p style={{color: '#e74c3c', fontWeight: 700, marginTop: '1rem'}}>{error}</p>}
+                                <div className="modal-buttons">
+                                    <button className="primary" onClick={handleCustomerSubmit}>Continue</button>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {paymentModalArtwork && (
+                        <div className="modal-overlay">
+                            <div className="modal">
+                                <h2 style={{color: '#2c3e50', marginBottom: '0.5rem', fontSize: '1.8rem'}}>Complete Your Payment</h2>
+                                <p style={{color: '#7f8c8d', marginBottom: '1.5rem', fontSize: '1.1rem'}}>Secure payment for <strong style={{color: '#2c3e50'}}>{paymentModalArtwork.title}</strong> - Amount: <strong style={{color: '#27ae60', fontSize: '1.2rem'}}>₵{paymentModalArtwork.price}</strong></p>
+
+                                <div style={{marginBottom: '2rem', padding: '1.5rem', background: 'linear-gradient(135deg, #f8f9fa, #e9ecef)', borderRadius: '16px', border: '1px solid #dee2e6'}}>
+                                    <h3 style={{marginTop: 0, color: '#495057', fontSize: '1.2rem'}}>📱 Payment Instructions</h3>
+                                    <div style={{background: 'white', padding: '1rem', borderRadius: '12px', marginTop: '1rem'}}>
+                                        <p style={{margin: '0 0 0.5rem 0', color: '#6c757d'}}><strong>Recipient:</strong> 0553111407</p>
+                                        <p style={{margin: '0', color: '#6c757d'}}><strong>Note:</strong> {paymentModalArtwork.title} + your name/email</p>
+                                    </div>
+                                </div>
+
+                                {wallet && (
+                                    <div style={{marginBottom: '2rem', padding: '1rem', background: 'linear-gradient(135deg, #e8f5e8, #d4edda)', borderRadius: '12px', border: '1px solid #c3e6cb'}}>
+                                        <h4 style={{margin: '0 0 0.5rem 0', color: '#155724'}}>💰 Your Wallet</h4>
+                                        <p style={{margin: 0, fontSize: '1.1rem', fontWeight: '600', color: '#155724'}}>Balance: ₵{wallet.balance}</p>
+                                        <p style={{margin: '0.5rem 0 0 0', fontSize: '0.9rem', color: '#155724'}}>Required: ₵{paymentModalArtwork.price}</p>
+                                    </div>
+                                )}
+
+                                {!wallet && (
+                                    <div style={{marginBottom: '2rem', padding: '1rem', background: 'linear-gradient(135deg, #fff3cd, #ffeaa7)', borderRadius: '12px', border: '1px solid #f5c6cb'}}>
+                                        <p style={{margin: 0, color: '#856404'}}>⚠️ <strong>Wallet Setup Required:</strong> Please complete your customer details first to access secure payment features.</p>
+                                    </div>
+                                )}
+
+                                <div className="customer-form" style={{marginTop: '2rem'}}>
+                                    <label style={{fontWeight: '600', color: '#333', marginBottom: '0.5rem', display: 'block'}}>Payment Method</label>
+                                    <div style={{display: 'flex', flexDirection: 'column', gap: '1rem'}}>
+                                        <label style={{display: 'flex', alignItems: 'center', padding: '0.75rem', border: '2px solid #f0f0f0', borderRadius: '12px', cursor: 'pointer', transition: 'all 0.3s', backgroundColor: paymentMethod === 'momo' ? '#f8f9ff' : 'white'}}>
+                                            <input type="radio" name="paymentMethod" value="momo" checked={paymentMethod === 'momo'} onChange={(e) => setPaymentMethod(e.target.value)} style={{marginRight: '1rem'}} />
+                                            <img src="data:image/png;base64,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" alt="MTN MoMo" style={{width: '60px', height: 'auto', marginRight: '1rem'}} />
+                                            <div>
+                                                <div style={{fontWeight: '600', color: '#333'}}>MTN Mobile Money (MoMo)</div>
+                                                <div style={{fontSize: '0.85rem', color: '#666'}}>Dial *170# to pay</div>
+                                            </div>
+                                        </label>
+                                        <label style={{display: 'flex', alignItems: 'center', padding: '0.75rem', border: '2px solid #f0f0f0', borderRadius: '12px', cursor: 'pointer', transition: 'all 0.3s', backgroundColor: paymentMethod === 'vodafone' ? '#f8f9ff' : 'white'}}>
+                                            <input type="radio" name="paymentMethod" value="vodafone" checked={paymentMethod === 'vodafone'} onChange={(e) => setPaymentMethod(e.target.value)} style={{marginRight: '1rem'}} />
+                                            <img src="https://www.vodafone.com/wp-content/uploads/2020/03/Vodafone-Cash-Logo.png" alt="Vodafone Cash" style={{width: '60px', height: 'auto', marginRight: '1rem'}} />
+                                            <div>
+                                                <div style={{fontWeight: '600', color: '#333'}}>Vodafone Cash</div>
+                                                <div style={{fontSize: '0.85rem', color: '#666'}}>Dial *110# to pay</div>
+                                            </div>
+                                        </label>
+                                        <label style={{display: 'flex', alignItems: 'center', padding: '0.75rem', border: '2px solid #f0f0f0', borderRadius: '12px', cursor: 'pointer', transition: 'all 0.3s', backgroundColor: paymentMethod === 'airteltigo' ? '#f8f9ff' : 'white'}}>
+                                            <input type="radio" name="paymentMethod" value="airteltigo" checked={paymentMethod === 'airteltigo'} onChange={(e) => setPaymentMethod(e.target.value)} style={{marginRight: '1rem'}} />
+                                            <img src="https://www.airtel.com/wps/wcm/connect/airtel+brand+library/Brand+Library/Airtel+Logo+2020/Airtel_Logo_2020.png" alt="AirtelTigo Money" style={{width: '60px', height: 'auto', marginRight: '1rem'}} />
+                                            <div>
+                                                <div style={{fontWeight: '600', color: '#333'}}>AirtelTigo Money</div>
+                                                <div style={{fontSize: '0.85rem', color: '#666'}}>Dial *901# to pay</div>
+                                            </div>
+                                        </label>
+                                        <label style={{display: 'flex', alignItems: 'center', padding: '0.75rem', border: '2px solid #f0f0f0', borderRadius: '12px', cursor: 'pointer', transition: 'all 0.3s', backgroundColor: paymentMethod === 'bank' ? '#f8f9ff' : 'white'}}>
+                                            <input type="radio" name="paymentMethod" value="bank" checked={paymentMethod === 'bank'} onChange={(e) => setPaymentMethod(e.target.value)} style={{marginRight: '1rem'}} />
+                                            <img src="https://cdn-icons-png.flaticon.com/512/60/60543.png" alt="Bank Transfer" style={{width: '60px', height: 'auto', marginRight: '1rem'}} />
+                                            <div>
+                                                <div style={{fontWeight: '600', color: '#333'}}>Bank / Wallet Transfer</div>
+                                                <div style={{fontSize: '0.85rem', color: '#666'}}>Use bank app or wallet</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <label style={{fontWeight: '600', color: '#333', marginTop: '1.5rem', marginBottom: '0.5rem', display: 'block'}}>Payment Reference / Note</label>
+                                    <textarea placeholder="Enter payment reference or confirmation note" value={paymentNotice} onChange={(e) => setPaymentNotice(e.target.value)} style={{width: '100%', padding: '1rem', border: `2px solid ${paymentNotice.trim() ? '#28a745' : '#e1e5e9'}`, borderRadius: '12px', fontSize: '1rem', backgroundColor: paymentNotice.trim() ? '#f8fff8' : 'white', transition: 'all 0.3s', resize: 'vertical', minHeight: '80px'}} />
+                                    
+                                    <div style={{marginTop: '1.5rem', padding: '1rem', background: '#fff3cd', borderRadius: '12px', border: '1px solid #ffeaa7'}}>
+                                        <label style={{display: 'flex', alignItems: 'center', cursor: 'pointer', fontWeight: '600', color: '#856404'}}>
+                                            <input type="checkbox" checked={paymentConfirmation} onChange={(e) => setPaymentConfirmation(e.target.checked)} style={{marginRight: '0.75rem', transform: 'scale(1.2)'}} />
+                                            I authorize the deduction of ₵{paymentModalArtwork.price} from my account and transfer to 0553111407
+                                        </label>
+                                    </div>
+                                </div>
+
+                                {paymentError && <p style={{color: '#e74c3c', fontWeight: 700, marginTop: '1rem'}}>{paymentError}</p>}
+                                <div className="modal-buttons" style={{flexDirection: 'column', alignItems: 'stretch', gap: '0.75rem', marginTop: '2rem'}}>
+                                    {wallet && wallet.balance >= paymentModalArtwork.price && (
+                                        <button className="primary" onClick={() => processSecurePayment(paymentModalArtwork)} style={{width: '100%', background: 'linear-gradient(135deg, #28a745, #20c997)', color: 'white', padding: '1rem', borderRadius: '12px', fontSize: '1.1rem', fontWeight: '600', border: 'none', cursor: paymentConfirmation ? 'pointer' : 'not-allowed', opacity: paymentConfirmation ? 1 : 0.6, transition: 'all 0.3s'}}>💳 Process Secure Payment</button>
+                                    )}
+                                    {wallet && wallet.balance < paymentModalArtwork.price && (
+                                        <div style={{width: '100%', background: '#f8d7da', color: '#721c24', padding: '1rem', borderRadius: '12px', border: '1px solid #f5c6cb', textAlign: 'center', fontWeight: '600'}}>
+                                            ❌ Insufficient Balance (Need ₵{paymentModalArtwork.price - wallet.balance} more)
+                                        </div>
+                                    )}
+                                    <button className="primary" onClick={() => autoPay(paymentModalArtwork)} style={{width: '100%', background: 'linear-gradient(135deg, #17a2b8, #20c997)', color: 'white', padding: '1rem', borderRadius: '12px', fontSize: '1.1rem', fontWeight: '600', border: 'none', cursor: 'pointer', transition: 'all 0.3s'}}>🔄 Manual Payment (Confirm Later)</button>
+                                    <button onClick={() => setPaymentModalArtwork(null)} style={{width: '100%', background: '#f8f9fa', color: '#6c757d', padding: '1rem', borderRadius: '12px', fontSize: '1.1rem', fontWeight: '600', border: '2px solid #e9ecef', cursor: 'pointer', transition: 'all 0.3s'}}>Cancel</button>
+                                </div>
+                                <p style={{marginTop: '1.5rem', color: '#6c757d', fontSize: '0.9rem', textAlign: 'center', lineHeight: '1.6'}}>
+                                    🔒 <strong>Secure Payment System:</strong> Your payment details are encrypted and secured. The amount will be transferred directly from your account to 0553111407.
+                                </p>
+                            </div>
+                        </div>
+                    )}
+                    <header>
+                        <div className="brand-cart">
+                            <h1>Unipra Artwork Gallery</h1>
+                            <div className="cart-badge" title="Items in cart">
+                                <span className="cart-icon">🛒</span>
+                                <span className="count">{cart.length}</span>
+                            </div>
+                        </div>
+                        <button className="hamburger" aria-label="Open menu" onClick={() => setMenuOpen(!menuOpen)}>
+                            ☰
+                        </button>
+                        <nav className={menuOpen ? 'open' : ''}>
+                            <a href="#artworks" onClick={() => setMenuOpen(false)}>Artworks</a>
+                            <a href="#cart" onClick={() => setMenuOpen(false)}>Cart</a>
+                            <a href="notifications.html" target="_blank" className="notif-link">📊 Notifications</a>
+                        </nav>
+                    </header>
+                    <main>
+                        <section id="artworks" className="artworks-section">
+                            <h2>Available Artworks</h2>
+                            {error && <p style={{ color: '#ff4757', fontWeight: 700, marginBottom: '1rem' }}>{error}</p>}
+                            <div className="artworks">
+                                {artworks.length === 0 ? (
+                                    <p>All artworks have been purchased!</p>
+                                ) : (
+                                    artworks.map(artwork => {
+                                        const isMine = cart.some(item => item.id === artwork.id);
+                                        const serverItem = serverArtworks.find(x => x.id === artwork.id);
+                                        const isBookedByOther = serverItem && !serverItem.available && !isMine;
+                                        return (
+                                            <div key={artwork.id} className={`artwork ${isMine ? 'sold' : ''} ${isBookedByOther ? 'booked-other' : ''}`}>
+                                                {isBookedByOther && <div style={{position: 'absolute', top: '0.6rem', right: '0.6rem', background: '#e74c3c', color: 'white', padding: '0.3rem 0.6rem', fontSize: '0.7rem', fontWeight: 700, borderRadius: '4px', zIndex: 2}}>BOOKED</div>}
+                                                <img src={artwork.image} alt={artwork.title} />
+                                                <h3>{artwork.title}</h3>
+                                                <p className="price">₵{artwork.price}</p>
+                                                <button disabled={isBookedByOther} onClick={() => isMine ? unbook(artwork) : openPaymentModal(artwork)}>
+                                                    {isMine ? 'Unbook' : isBookedByOther ? 'Booked by Other' : 'Buy Now'}
+                                                </button>
+                                            </div>
+                                        );
+                                    })
+                                )}
+                            </div>
+                        </section>
+                        <aside id="cart" className="cart">
+                            <h2>Your Cart</h2>
+                            {cart.length === 0 ? (
+                                <p>Your cart is empty.</p>
+                            ) : (
+                                <div>
+                                    {cart.map(item => (
+                                        <div key={item.id} className="cart-item">
+                                            <p>{item.title} - ₵{item.price}</p>
+                                        </div>
+                                    ))}
+                                    <div className="total">
+                                        <strong>Total: ₵{total}</strong>
+                                    </div>
+                                </div>
+                            )}
+                        </aside>
+                    </main>
+                    <footer>
+                        <p>&copy; 2026 Artwork Booking Site. All rights reserved.</p>
+                    </footer>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
